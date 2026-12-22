@@ -1,21 +1,97 @@
 # ExpenseAPI
 
-API REST desarrollada con Java 21 y Spring Boot 3.5.7. Proyecto de portafolio Backend Junior.
+API REST para administrar ingresos y gastos personales, consultar transacciones y generar resúmenes financieros por periodo.
 
-## Tecnologías
-- Java 21 / Spring Boot
-- Spring Web, Spring Data JPA y Bean Validation
+Proyecto desarrollado como parte de mi portafolio profesional Backend Java.
+
+## Tecnologías utilizadas
+
+- Java 21
+- Spring Boot 3.5.7
+- Spring Web
+- Spring Data JPA
+- Bean Validation
 - MySQL
 - Swagger / OpenAPI
+- Maven
 
-## Configuración
-1. Crea una base de datos MySQL (el proyecto también puede crearla si el usuario tiene permisos): `expenseapi_db`.
-2. Configura variables de entorno `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`, o edita `src/main/resources/application.properties`.
-3. Ejecuta `mvn spring-boot:run`.
-4. Abre Swagger en `http://localhost:8080/swagger-ui.html`.
+## Funcionalidades
+
+- Registrar ingresos y gastos.
+- Consultar todas las transacciones.
+- Buscar transacciones por ID.
+- Actualizar transacciones.
+- Eliminar transacciones.
+- Consultar resúmenes financieros por periodo.
+- Calcular totales de ingresos, gastos y balance.
+
+## Requisitos
+
+- Java JDK 21.
+- MySQL 8 o superior.
+- Maven.
+
+## Configuración e instalación
+
+1. Clonar el repositorio:
+
+   ```bash
+   git clone https://github.com/4N63L2235/expense-api.git
+   ```
+
+2. Entrar al directorio:
+
+   ```bash
+   cd expense-api
+   ```
+
+3. Configurar las variables de entorno:
+
+   - `DB_URL`: dirección de conexión a MySQL.
+   - `DB_USERNAME`: usuario de MySQL.
+   - `DB_PASSWORD`: contraseña de MySQL.
+
+   La configuración predeterminada utiliza la base de datos `expenseapi_db`.
+
+4. Ejecutar el proyecto:
+
+   ```bash
+   mvn spring-boot:run
+   ```
+
+5. Abrir Swagger:
+
+   http://localhost:8080/swagger-ui/index.html
 
 ## Endpoints principales
-POST/GET /api/transactions · GET /api/transactions/{id} · PUT/DELETE /api/transactions/{id} · GET /api/transactions/summary?start=2026-01-01&end=2026-12-31
 
-## Nota
-La versión inicial usa `spring.jpa.hibernate.ddl-auto=update` para facilitar la demostración local. Para producción se recomienda migraciones con Flyway, autenticación, auditoría y configuración segura de secretos.
+| Método | Endpoint | Descripción |
+|---|---|---|
+| POST | `/api/transactions` | Registrar transacción |
+| GET | `/api/transactions` | Consultar transacciones |
+| GET | `/api/transactions/{id}` | Buscar por ID |
+| PUT | `/api/transactions/{id}` | Actualizar transacción |
+| DELETE | `/api/transactions/{id}` | Eliminar transacción |
+| GET | `/api/transactions/summary` | Consultar resumen financiero |
+
+### Ejemplo de registro
+
+```json
+{
+  "type": "EXPENSE",
+  "category": "Comida",
+  "description": "Compra de alimentos",
+  "amount": 150.00,
+  "transactionDate": "2026-12-22"
+}
+```
+
+## Base de datos
+
+MySQL almacena las transacciones. La persistencia se gestiona mediante Spring Data JPA e Hibernate.
+
+## Autor
+
+Desarrollado por **Ángel Adolfo Mis Cahuich**.
+
+Proyecto de práctica profesional orientado al desarrollo Backend con Java y Spring Boot.
